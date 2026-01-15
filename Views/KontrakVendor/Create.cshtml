@@ -1,0 +1,78 @@
+@model CSMS.Models.KontrakVendor
+
+@{
+    ViewData["Title"] = "Create Kontrak";
+}
+
+<h1 class="page-title">Create New Kontrak</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Kontrak Details</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="NomorKontrak" class="control-label">Nomor Kontrak</label>
+                    <input asp-for="NomorKontrak" class="form-control" />
+                    <span asp-validation-for="NomorKontrak" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="VendorId" class="control-label">Vendor</label>
+                    <select asp-for="VendorId" class ="form-control" asp-items="ViewBag.VendorId"></select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="JenisPekerjaan" class="control-label">Jenis Pekerjaan</label>
+                    <input asp-for="JenisPekerjaan" class="form-control" />
+                    <span asp-validation-for="JenisPekerjaan" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Site" class="control-label">Site</label>
+                    <input asp-for="Site" class="form-control" />
+                    <span asp-validation-for="Site" class="text-danger"></span>
+                </div>
+            </div>
+
+             <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Mulai" class="control-label">Mulai</label>
+                    <input asp-for="Mulai" class="form-control" type="date" />
+                    <span asp-validation-for="Mulai" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Habis" class="control-label">Habis</label>
+                    <input asp-for="Habis" class="form-control" type="date"/>
+                    <span asp-validation-for="Habis" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Status" class="control-label">Status</label>
+                    <input asp-for="Status" class="form-control" />
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="ProductGroup" class="control-label">Product Group</label>
+                    <input asp-for="ProductGroup" class="form-control" />
+                    <span asp-validation-for="ProductGroup" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

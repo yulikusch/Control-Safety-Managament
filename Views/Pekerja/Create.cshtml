@@ -1,0 +1,94 @@
+@model CSMS.Models.Pekerja
+
+@{
+    ViewData["Title"] = "Create Pekerja";
+}
+
+<h1 class="page-title">Create New Pekerja</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Pekerja Details</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Nik" class="control-label">NIK</label>
+                    <input asp-for="Nik" class="form-control" />
+                    <span asp-validation-for="Nik" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Nama" class="control-label">Nama</label>
+                    <input asp-for="Nama" class="form-control" />
+                    <span asp-validation-for="Nama" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="VendorId" class="control-label">Vendor</label>
+                    <select asp-for="VendorId" class ="form-control" asp-items="ViewBag.VendorId"></select>
+                </div>
+                 <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Email" class="control-label">Email</label>
+                    <input asp-for="Email" class="form-control" type="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="NoTlp" class="control-label">No Telepon</label>
+                    <input asp-for="NoTlp" class="form-control" />
+                    <span asp-validation-for="NoTlp" class="text-danger"></span>
+                </div>
+                 <div class="col-md-6 form-group mb-3">
+                    <label asp-for="JenisKelamin" class="control-label">Jenis Kelamin</label>
+                    <select asp-for="JenisKelamin" class="form-control">
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="TanggalLahir" class="control-label">Tanggal Lahir</label>
+                    <input asp-for="TanggalLahir" class="form-control" type="date" />
+                    <span asp-validation-for="TanggalLahir" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Pendidikan" class="control-label">Pendidikan</label>
+                    <input asp-for="Pendidikan" class="form-control" />
+                    <span asp-validation-for="Pendidikan" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Jurusan" class="control-label">Jurusan</label>
+                    <input asp-for="Jurusan" class="form-control" />
+                    <span asp-validation-for="Jurusan" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Provinsi" class="control-label">Provinsi</label>
+                    <input asp-for="Provinsi" class="form-control" />
+                    <span asp-validation-for="Provinsi" class="text-danger"></span>
+                </div>
+            </div>
+
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,63 @@
+@model CSMS.Models.PenempatanPekerja
+
+@{
+    ViewData["Title"] = "Create Penempatan";
+}
+
+<h1 class="page-title">Create New Penempatan</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Penempatan Details</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="PekerjaId" class="control-label">Pekerja</label>
+                    <select asp-for="PekerjaId" class ="form-control" asp-items="ViewBag.PekerjaId"></select>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="JabatanId" class="control-label">Jabatan</label>
+                    <select asp-for="JabatanId" class ="form-control" asp-items="ViewBag.JabatanId"></select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="DivisiId" class="control-label">Divisi</label>
+                    <select asp-for="DivisiId" class ="form-control" asp-items="ViewBag.DivisiId"></select>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="LokasiKerja" class="control-label">Lokasi Kerja</label>
+                    <input asp-for="LokasiKerja" class="form-control" />
+                    <span asp-validation-for="LokasiKerja" class="text-danger"></span>
+                </div>
+            </div>
+
+             <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="EntryDate" class="control-label">Entry Date</label>
+                    <input asp-for="EntryDate" class="form-control" type="date" />
+                    <span asp-validation-for="EntryDate" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="StatusPekerja" class="control-label">Status Pekerja</label>
+                    <input asp-for="StatusPekerja" class="form-control" />
+                    <span asp-validation-for="StatusPekerja" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

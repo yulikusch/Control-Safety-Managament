@@ -1,0 +1,43 @@
+@model IEnumerable<CSMS.Models.SertifikatPekerja>
+
+@{
+    ViewData["Title"] = "Sertifikat Pekerja";
+}
+
+<h1 class="page-title">Sertifikat Management</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Sertifikat List</h6>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Add New Sertifikat</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Pekerja</th>
+                        <th>Type Sertifikat</th>
+                        <th>Instansi</th>
+                        <th>Berlaku Sampai</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Pekerja.Nama)</td>
+                            <td>@Html.DisplayFor(modelItem => item.TypeSertifikat)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Instansi)</td>
+                            <td>@Html.DisplayFor(modelItem => item.BerlakuSampai)</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.SertifikatId" class="btn btn-info btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.SertifikatId" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

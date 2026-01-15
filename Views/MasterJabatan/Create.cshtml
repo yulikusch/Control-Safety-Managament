@@ -1,0 +1,47 @@
+@model CSMS.Models.MasterJabatan
+
+@{
+    ViewData["Title"] = "Create Jabatan";
+}
+
+<h1 class="page-title">Create New Jabatan</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Jabatan Details</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                 <div class="col-md-6 form-group mb-3">
+                    <label asp-for="KodeJabatan" class="control-label">Kode Jabatan</label>
+                    <input asp-for="KodeJabatan" class="form-control" />
+                    <span asp-validation-for="KodeJabatan" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="NamaJabatan" class="control-label">Nama Jabatan</label>
+                    <input asp-for="NamaJabatan" class="form-control" />
+                    <span asp-validation-for="NamaJabatan" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                 <div class="col-md-12 form-group mb-3">
+                    <label asp-for="DepartemenId" class="control-label">Departemen</label>
+                    <select asp-for="DepartemenId" class ="form-control" asp-items="ViewBag.DepartemenId"></select>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

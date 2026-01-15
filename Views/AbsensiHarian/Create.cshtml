@@ -1,0 +1,64 @@
+@model CSMS.Models.AbsensiHarian
+
+@{
+    ViewData["Title"] = "Create Absensi";
+}
+
+<h1 class="page-title">Create New Absensi</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Absensi Details</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="PekerjaId" class="control-label">Pekerja</label>
+                    <select asp-for="PekerjaId" class ="form-control" asp-items="ViewBag.PekerjaId"></select>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Jenis" class="control-label">Jenis</label>
+                    <input asp-for="Jenis" class="form-control" placeholder="WFO/WFH" />
+                    <span asp-validation-for="Jenis" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="JamMasuk" class="control-label">Jam Masuk</label>
+                    <input asp-for="JamMasuk" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="JamMasuk" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="JamKeluar" class="control-label">Jam Keluar</label>
+                    <input asp-for="JamKeluar" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="JamKeluar" class="text-danger"></span>
+                </div>
+            </div>
+             <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="KoordinatMasuk" class="control-label">Koordinat Masuk</label>
+                    <input asp-for="KoordinatMasuk" class="form-control" />
+                    <span asp-validation-for="KoordinatMasuk" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="KoordinatKeluar" class="control-label">Koordinat Keluar</label>
+                    <input asp-for="KoordinatKeluar" class="form-control" />
+                    <span asp-validation-for="KoordinatKeluar" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

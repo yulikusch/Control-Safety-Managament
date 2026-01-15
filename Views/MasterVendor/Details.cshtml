@@ -1,0 +1,42 @@
+@model CSMS.Models.MasterVendor
+
+@{
+    ViewData["Title"] = "Vendor Details";
+}
+
+<h1 class="page-title">Vendor Details</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Vendor Info</h6>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.KodeVendor)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.KodeVendor)</dd>
+            
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.NamaKontraktor)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.NamaKontraktor)</dd>
+            
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.Alamat)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.Alamat)</dd>
+            
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.Kota)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.Kota)</dd>
+
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.Provinsi)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.Provinsi)</dd>
+
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.NoTlp)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.NoTlp)</dd>
+
+            <dt class = "col-sm-3">@Html.DisplayNameFor(model => model.AlamatEmail)</dt>
+            <dd class = "col-sm-9">@Html.DisplayFor(model => model.AlamatEmail)</dd>
+        </dl>
+        
+        <div class="mt-3">
+            <a asp-action="Edit" asp-route-id="@Model.VendorId" class="btn btn-info">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

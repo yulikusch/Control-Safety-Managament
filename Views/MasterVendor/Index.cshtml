@@ -1,0 +1,48 @@
+@model IEnumerable<CSMS.Models.MasterVendor>
+
+@{
+    ViewData["Title"] = "Master Vendor";
+}
+
+<h1 class="page-title">Master Vendor Management</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Vendor List</h6>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Add New Vendor</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Kode Vendor</th>
+                        <th>Nama Kontraktor</th>
+                        <th>Alamat</th>
+                        <th>Kota</th>
+                        <th>No Tlp</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.KodeVendor)</td>
+                            <td>@Html.DisplayFor(modelItem => item.NamaKontraktor)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Alamat)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Kota)</td>
+                            <td>@Html.DisplayFor(modelItem => item.NoTlp)</td>
+                            <td>@Html.DisplayFor(modelItem => item.AlamatEmail)</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.VendorId" class="btn btn-info btn-sm">Edit</a>
+                                <a asp-action="Details" asp-route-id="@item.VendorId" class="btn btn-secondary btn-sm">Details</a>
+                                <a asp-action="Delete" asp-route-id="@item.VendorId" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

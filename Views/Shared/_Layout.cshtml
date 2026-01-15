@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CSMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CSMS.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="bg-primary border-right" id="sidebar-wrapper" style="width: 250px; min-height: 100vh;">
+            <div class="sidebar-heading text-white font-weight-bold p-3">CSMS App </div>
+            <div class="list-group list-group-flush">
+                <a asp-controller="Home" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Dashboard</a>
+                <a asp-controller="MasterVendor" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Vendor</a>
+                <a asp-controller="MasterDepartemen" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Departemen</a>
+                <a asp-controller="MasterDivisi" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Divisi</a>
+                <a asp-controller="MasterJabatan" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Jabatan</a>
+                <a asp-controller="MasterKompetensi" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Kompetensi</a>
+                <a asp-controller="KontrakVendor" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Kontrak</a>
+                <a asp-controller="Pekerja" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Pekerja</a>
+                <a asp-controller="PenempatanPekerja" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Penempatan Pekerja</a>
+                <a asp-controller="AbsensiHarian" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Absensi Harian</a>
+                <a asp-controller="RekapAbsensiBulanan" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Rekap Absensi</a>
+                <a asp-controller="SertifikatPekerja" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Sertifikat</a>
+                <a asp-controller="TrainingPekerja" asp-action="Index" class="list-group-item list-group-item-action bg-primary text-white border-0">Data Training</a>
+                <div class="mt-4 border-top pt-3">
+                     <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        <button type="submit" class="list-group-item list-group-item-action bg-danger text-white border-0 text-center">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- /#sidebar-wrapper -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="w-100">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom px-4">
+                <button class="btn btn-primary" id="menu-toggle">Menu</button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                     <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="#">Home</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

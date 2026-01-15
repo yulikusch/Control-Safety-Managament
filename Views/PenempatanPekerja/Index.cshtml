@@ -1,0 +1,45 @@
+@model IEnumerable<CSMS.Models.PenempatanPekerja>
+
+@{
+    ViewData["Title"] = "Penempatan Pekerja";
+}
+
+<h1 class="page-title">Penempatan Pekerja Management</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Penempatan List</h6>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Add New Penempatan</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Pekerja</th>
+                        <th>Jabatan</th>
+                        <th>Divisi</th>
+                        <th>Lokasi Kerja</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Pekerja.Nama)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Jabatan.NamaJabatan)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Divisi.NamaDivisi)</td>
+                            <td>@Html.DisplayFor(modelItem => item.LokasiKerja)</td>
+                            <td>@Html.DisplayFor(modelItem => item.StatusPekerja)</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.PenempatanId" class="btn btn-info btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.PenempatanId" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

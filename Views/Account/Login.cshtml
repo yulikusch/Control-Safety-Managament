@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = null; // Use a separate layout or no layout for login page to avoid sidebar
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - CSMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body { background-color: #4e73df; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .card { width: 100%; max-width: 400px; border: 0; }
+        .card-header { text-align: center; background: white; border-bottom: 0; padding-top: 2rem; }
+        .btn-primary { width: 100%; }
+        .form-control { border-radius: 2rem; padding: 1.5rem 1rem; }
+        .btn { border-radius: 2rem; padding: 0.75rem; }
+    </style>
+</head>
+<body>
+    <div class="card shadow-lg my-5">
+        <div class="card-header">
+             <h3 class="text-dark font-weight-bold">CSMS Login</h3>
+             <p class="text-muted small">Enter your credentials to access</p>
+        </div>
+        <div class="card-body p-4">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+            <form asp-action="Login" method="post">
+                <div class="form-group mb-3">
+                    <input type="text" name="username" class="form-control" placeholder="Username" required autofocus />
+                </div>
+                <div class="form-group mb-4">
+                    <input type="password" name="password" class="form-control" placeholder="Password" required />
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary font-weight-bold">Login</button>
+                </div>
+            </form>
+            <div class="text-center mt-3">
+                <a class="small" asp-action="Register">Create an Account!</a>
+            </div>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
