@@ -8,6 +8,7 @@ using CSMS.Models;
 
 namespace CSMS.Controllers;
 
+[Microsoft.AspNetCore.Authorization.AllowAnonymous]
 public class AccountController : Controller
 {
     private readonly ApplicationDbContext _context;
